@@ -2,7 +2,7 @@
 
 # KROWD
 
-### City Intelligence & Map Discovery for Karnataka
+### Explore Destinations. Stay Crowd-Aware
 
 **Discover places. Understand crowds. Explore smarter.**
 
