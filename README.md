@@ -390,3 +390,9 @@ CSE Student | AI & Backend Enthusiast | Developer
 Built with curiosity and a passion for technology.
 
 </div>
+
+© 2026 Yathin AG. All Rights Reserved.
+
+The source code of KROWD is publicly available for viewing
+and educational reference. Unauthorized copying, modification,
+redistribution, or commercial use is not permitted.
