@@ -361,7 +361,12 @@ export async function fetchLiveTrafficFlow(params: {
       const res = await fetch(url, {signal: controller.signal});
 
       if (!res.ok) {
-        throw new Error(`TomTom returned HTTP ${res.status}`);
+        const fallback = buildFallbackTraffic(params.category);
+        if (res.status === 400 || res.status === 404) {
+          writeSessionCache(cacheKey, fallback, TRAFFIC_CACHE_TTL_MS, memoryTrafficCache);
+          writeSessionCache(gridCacheKey, fallback, TRAFFIC_CACHE_TTL_MS, memoryTrafficCache);
+        }
+        return fallback;
       }
 
       const json = (await res.json()) as {

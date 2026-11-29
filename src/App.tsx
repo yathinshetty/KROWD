@@ -78,6 +78,32 @@ export default function App() {
   const viewportTimerRef = useRef<number | null>(null);
   const loadSeqRef = useRef(0);
   const detailsSeqRef = useRef(0);
+  const pendingFlyToUserRef = useRef(false);
+
+  const handleRequestLocationAndCenter = useCallback(() => {
+    pendingFlyToUserRef.current = true;
+    requestLocation();
+    if (userCoords) {
+      pendingFlyToUserRef.current = false;
+      setActiveTab('explore');
+      setFlyToCoords({
+        lat: userCoords.latitude,
+        lon: userCoords.longitude,
+        zoom: 13.4,
+      });
+    }
+  }, [requestLocation, userCoords]);
+
+  useEffect(() => {
+    if (!userCoords || !pendingFlyToUserRef.current) return;
+    pendingFlyToUserRef.current = false;
+    setActiveTab('explore');
+    setFlyToCoords({
+      lat: userCoords.latitude,
+      lon: userCoords.longitude,
+      zoom: 13.4,
+    });
+  }, [userCoords]);
 
   const loadPlaces = useCallback(async () => {
     const seq = ++loadSeqRef.current;
@@ -389,17 +415,7 @@ export default function App() {
 
           <button
             type="button"
-            onClick={() => {
-              requestLocation();
-              if (userCoords) {
-                setActiveTab('explore');
-                setFlyToCoords({
-                  lat: userCoords.latitude,
-                  lon: userCoords.longitude,
-                  zoom: 13.4,
-                });
-              }
-            }}
+            onClick={handleRequestLocationAndCenter}
             className="inline-flex items-center gap-1.5 px-3 lg:px-3.5 py-2 rounded-xl bg-[#E6F4D7] border border-[#D1E7BD] hover:bg-[#D1E7BD]/60 font-sans font-medium text-[13px] tabular-nums tracking-[0em] text-[#1A211C] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
           >
             <LocateFixed
@@ -431,7 +447,7 @@ export default function App() {
                 selectedPlaceId={selectedPlaceId}
                 onSelectPlace={handleSelectPlace}
                 userCoords={userCoords}
-                onRequestLocation={requestLocation}
+                onRequestLocation={handleRequestLocationAndCenter}
                 flyToCoords={flyToCoords}
                 onViewportChange={handleViewportChange}
               />

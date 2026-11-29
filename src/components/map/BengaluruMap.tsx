@@ -1,5 +1,6 @@
 import React, {useEffect, useRef} from 'react';
 import * as maplibregl from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import {Compass, LocateFixed, Minus, Plus} from 'lucide-react';
 import type {PlaceCategory, PlaceSummary} from '../../types/krowd';
 import type {UserCoordinates} from '../../hooks/useGeolocation';
@@ -25,7 +26,7 @@ interface BengaluruMapProps {
 const DEFAULT_CENTER: [number, number] = [78.9629, 21.5937];
 const getDefaultZoom = () =>
   typeof window !== 'undefined' && window.innerWidth < 768 ? 3.8 : 4.5;
-const OPENFREEMAP_STYLE_URL = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
+const OPENFREEMAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 const CARTO_FALLBACK_STYLE_URL = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
 
 function setLayerPaintSafe(
@@ -162,7 +163,7 @@ function applyNeoMintMapTheme(map: maplibregl.Map) {
 }
 
 if (typeof window !== 'undefined') {
-  maplibregl.setWorkerUrl('/maplibre-gl-worker.mjs');
+  maplibregl.setWorkerUrl(maplibreWorkerUrl);
 }
 
 function getCategorySvgPath(category: PlaceCategory): string {
@@ -389,8 +390,10 @@ export const BengaluruMap: React.FC<BengaluruMapProps> = React.memo(({
 
     map.on('error', (event) => {
       if (switchedToFallback) return;
+      const err = (event as {error?: {name?: string}}).error;
+      if (err?.name === 'AbortError') return;
       const sourceId = (event as {sourceId?: string}).sourceId;
-      if (!map.isStyleLoaded() || !sourceId || sourceId === 'openmaptiles') {
+      if (!map.isStyleLoaded() || sourceId === 'openmaptiles') {
         switchedToFallback = true;
         map.setStyle(CARTO_FALLBACK_STYLE_URL);
       }
