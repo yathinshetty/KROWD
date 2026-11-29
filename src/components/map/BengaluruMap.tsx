@@ -25,7 +25,7 @@ interface BengaluruMapProps {
 const DEFAULT_CENTER: [number, number] = [78.9629, 21.5937];
 const getDefaultZoom = () =>
   typeof window !== 'undefined' && window.innerWidth < 768 ? 3.8 : 4.5;
-const OPENFREEMAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
+const OPENFREEMAP_STYLE_URL = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
 const CARTO_FALLBACK_STYLE_URL = 'https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json';
 
 function setLayerPaintSafe(
