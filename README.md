@@ -167,9 +167,9 @@ KROWD organizes its 189 locations into two categories.
 
 | Category | Number of Places | Description |
 |---|---:|---|
-| Visiting Destinations | 137 | Temples, malls, parks, tourist landmarks, restaurants, markets, and event venues |
-| Transport Hubs | 52 | Metro stations, KSRTC/BMTC terminals, railway junctions, BRTS corridors, and airports |
-| **Total** | **189** | Karnataka location directory |
+| Visiting Destinations | 568 | Temples, malls, parks, tourist landmarks, restaurants, markets, and event venues |
+| Transport Hubs | 186 | Metro stations, KSRTC/BMTC terminals, railway junctions, BRTS corridors, and airports |
+| **Total** | **754** | India location directory |
 
 Transport hubs are excluded from the default sightseeing layer and are surfaced through transit-related searches or the Transport category.
 
@@ -363,7 +363,7 @@ Live weather and traffic information depend on the availability of their respect
 
 | Resource | Link |
 |---|---|
-| Live Application | [KROWD Web App](https://krowdd.vercel.app/) |
+| Live Application | [KROWD Web App](https://krowdindia.vercel.app/) |
 | GitHub Repository | [KROWD Source Code](https://github.com/yathinshetty/KROWD) |
 | Android Release | [Download KROWD v1.0.0](https://github.com/yathinshetty/KROWD/releases/tag/V1.0.0) |
 | Latest Release | [GitHub Releases](https://github.com/yathinshetty/KROWD/releases/latest) |
